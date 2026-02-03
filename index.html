@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIRTUIX - Your Virtual Assistant Solution</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #3D2B7C 0%, #2A1B5C 100%);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            padding: 30px 0;
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            border: 3px solid #FF6B6B;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #FF6B6B;
+            font-weight: bold;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            position: relative;
+        }
+
+        .hero-headline {
+            font-size: 72px;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .hero-headline span {
+            color: #FF6B6B;
+            display: block;
+            font-size: 90px;
+        }
+
+        .hero-subheading {
+            font-size: 28px;
+            margin-bottom: 50px;
+            color: #E0D5F5;
+            font-weight: 300;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #FF6B6B 0%, #FF5252 100%);
+            color: white;
+            border: none;
+            padding: 25px 60px;
+            font-size: 28px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 40px rgba(255, 107, 107, 0.4);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            animation: fadeInUp 1.2s ease-out, pulse 2s infinite;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 50px rgba(255, 107, 107, 0.6);
+        }
+
+        /* Features Image Section */
+        .features-visual {
+            margin: 60px auto;
+            max-width: 900px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 30px;
+            backdrop-filter: blur(10px);
+            animation: fadeIn 1.4s ease-out;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .feature-box {
+            background: rgba(255, 107, 107, 0.1);
+            padding: 30px;
+            border-radius: 20px;
+            border: 2px solid rgba(255, 107, 107, 0.3);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .feature-box:hover {
+            transform: translateY(-10px);
+            border-color: #FF6B6B;
+            background: rgba(255, 107, 107, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .feature-title {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #FF6B6B;
+        }
+
+        .feature-desc {
+            font-size: 16px;
+            color: #E0D5F5;
+        }
+
+        /* Stats Section */
+        .stats {
+            text-align: center;
+            padding: 60px 20px;
+            background: rgba(255, 107, 107, 0.1);
+            margin: 80px 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .stat-box {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 56px;
+            font-weight: 900;
+            color: #FF6B6B;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 20px;
+            color: #E0D5F5;
+        }
+
+        /* Pricing */
+        .pricing {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .price-tag {
+            font-size: 64px;
+            font-weight: 900;
+            color: #FF6B6B;
+            margin: 20px 0;
+        }
+
+        .price-desc {
+            font-size: 24px;
+            color: #E0D5F5;
+            margin-bottom: 40px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(0,0,0,0.3);
+            margin-top: 80px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.85);
+            animation: fadeIn 0.3s ease-out;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #3D2B7C 0%, #2A1B5C 100%);
+            margin: 3% auto;
+            padding: 50px;
+            border: 3px solid #FF6B6B;
+            border-radius: 30px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            animation: slideDown 0.4s ease-out;
+            position: relative;
+        }
+
+        .close {
+            color: #FF6B6B;
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .close:hover {
+            color: #FF5252;
+            transform: rotate(90deg);
+        }
+
+        .modal-title {
+            font-size: 42px;
+            font-weight: 900;
+            color: #FF6B6B;
+            margin-bottom: 30px;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #E0D5F5;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            font-size: 16px;
+            border: 2px solid rgba(255, 107, 107, 0.3);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #FF6B6B;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .form-group select {
+            cursor: pointer;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* SUBMIT BUTTON - VERY IMPORTANT */
+        .submit-button {
+            width: 100%;
+            background: linear-gradient(135deg, #FF6B6B 0%, #FF5252 100%);
+            color: white;
+            border: none;
+            padding: 25px;
+            font-size: 28px;
+            font-weight: 900;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-top: 30px;
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.6);
+            animation: pulse 2s infinite;
+            display: block;
+        }
+
+        .submit-button:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(255, 107, 107, 0.8);
+            background: linear-gradient(135deg, #FF5252 0%, #FF6B6B 100%);
+        }
+
+        .submit-button:active {
+            transform: translateY(0);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-headline {
+                font-size: 42px;
+            }
+            
+            .hero-headline span {
+                font-size: 56px;
+            }
+
+            .hero-subheading {
+                font-size: 20px;
+            }
+
+            .cta-button {
+                font-size: 20px;
+                padding: 20px 40px;
+            }
+
+            .modal-content {
+                padding: 30px 20px;
+                margin: 10% auto;
+            }
+
+            .modal-title {
+                font-size: 32px;
+            }
+
+            .price-tag {
+                font-size: 48px;
+            }
+
+            .submit-button {
+                font-size: 22px;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <div class="logo-icon">VX</div>
+                <span>VIRTUIX</span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1 class="hero-headline">
+                    WORK SMARTER
+                    <span>NOT HARDER</span>
+                </h1>
+                <p class="hero-subheading">Hire Your Virtual Assistant & Transform Your Business Today</p>
+                <button class="cta-button" onclick="openModal()">START NOW</button>
+            </div>
+        </section>
+
+        <section class="features-visual">
+            <div class="features-grid">
+                <div class="feature-box">
+                    <div class="feature-icon">📧</div>
+                    <div class="feature-title">Email Management</div>
+                    <div class="feature-desc">Never miss an important message</div>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">📅</div>
+                    <div class="feature-title">Calendar Scheduling</div>
+                    <div class="feature-desc">Perfect time management</div>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">✅</div>
+                    <div class="feature-title">Task Management</div>
+                    <div class="feature-desc">Stay organized & productive</div>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">📊</div>
+                    <div class="feature-title">Business Analytics</div>
+                    <div class="feature-desc">Data-driven decisions</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats">
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-number">200+</div>
+                    <div class="stat-label">Tasks Managed Daily</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Available Support</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">1000+</div>
+                    <div class="stat-label">Happy Clients</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="pricing">
+            <div class="container">
+                <h2 style="font-size: 48px; margin-bottom: 20px;">Simple, Transparent Pricing</h2>
+                <div class="price-tag">$15/HR</div>
+                <p class="price-desc">No Hidden Fees • Cancel Anytime • Money-Back Guarantee</p>
+                <button class="cta-button" onclick="openModal()">GET STARTED NOW</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p style="font-size: 20px; margin-bottom: 10px;"><strong>VIRTUIX.com</strong></p>
+            <p style="color: #E0D5F5;">+1-800-VIRTUIX | <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="2c5f595c5c435e586c5a455e58594554024f4341">[email&#160;protected]</a></p>
+            <p style="margin-top: 20px; color: #E0D5F5;">© 2026 VIRTUIX. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- POPUP MODAL WITH FORM -->
+    <div id="contactModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 class="modal-title">Let's Get Started!</h2>
+            
+            <!-- FORM THAT SENDS TO YOUR EMAIL -->
+            <form action="https://formsubmit.co/abc380264@gmail.com" method="POST">
+                <!-- Hidden fields for FormSubmit configuration -->
+                <input type="hidden" name="_subject" value="🚀 New VIRTUIX Lead from Landing Page">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_template" value="table">
+                <input type="hidden" name="_next" value="https://abc380264-cyber.github.io/#success">
+                <input type="hidden" name="_autoresponse" value="Thank you for contacting VIRTUIX! We've received your information and will get back to you within 24 hours.">
+                <input type="text" name="_honey" style="display:none">
+                
+                <!-- Name Field -->
+                <div class="form-group">
+                    <label for="name">Your Name *</label>
+                    <input type="text" id="name" name="Name" required placeholder="John Doe">
+                </div>
+                
+                <!-- Email Field -->
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="Email" required placeholder="john@example.com">
+                </div>
+                
+                <!-- Phone Field -->
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" name="Phone" required placeholder="+1 (555) 123-4567">
+                </div>
+                
+                <!-- Business Field -->
+                <div class="form-group">
+                    <label for="business">Business Name</label>
+                    <input type="text" id="business" name="Business_Name" placeholder="Your Company Name">
+                </div>
+                
+                <!-- Industry Field -->
+                <div class="form-group">
+                    <label for="industry">Industry *</label>
+                    <select id="industry" name="Industry" required>
+                        <option value="">Select Your Industry</option>
+                        <option value="E-commerce">E-commerce</option>
+                        <option value="Consulting">Consulting</option>
+                        <option value="Real Estate">Real Estate</option>
+                        <option value="Healthcare">Healthcare</option>
+                        <option value="Finance">Finance</option>
+                        <option value="Marketing">Marketing</option>
+                        <option value="Technology">Technology</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                
+                <!-- Services Field -->
+                <div class="form-group">
+                    <label for="services">What Services Do You Need? *</label>
+                    <textarea id="services" name="Services_Needed" required placeholder="Email management, calendar scheduling, social media, customer support, etc."></textarea>
+                </div>
+                
+                <!-- THIS IS THE SUBMIT BUTTON -->
+                <button type="submit" class="submit-button">📨 SUBMIT & GET STARTED</button>
+            </form>
+            
+            <p style="text-align: center; margin-top: 20px; color: #E0D5F5; font-size: 14px;">✓ We'll respond within 24 hours</p>
+        </div>
+    </div>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // Open Modal Function
+        function openModal() {
+            document.getElementById('contactModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close Modal Function
+        function closeModal() {
+            document.getElementById('contactModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('contactModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // Check if form was just submitted (success redirect)
+        window.addEventListener('load', function() {
+            if (window.location.hash === '#success') {
+                // Show success message
+                alert('✅ Thank You!\n\nYour message has been sent successfully!\n\nWe will contact you within 24 hours.\n\n- VIRTUIX Team');
+                // Remove the hash from URL
+                history.replaceState(null, null, ' ');
+            }
+        });
+    </script>
+</body>
+</html>
